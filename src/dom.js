@@ -1,5 +1,8 @@
+import { weatherIcons } from "./icons.js";
+
 function displayWeather(weather, unit) {
   const weatherDisplay = document.querySelector("#weather-display");
+  const icon = weatherIcons[weather.icon] || weatherIcons.unknown;
 
   const currentTemp =
     unit === "F" ? weather.currentTempF : weather.currentTempC;
@@ -15,6 +18,7 @@ function displayWeather(weather, unit) {
 
   weatherDisplay.innerHTML = `
     <h2>${weather.location}</h2>
+    <img class="weather-icon" src="${icon}" alt="${weather.conditions}" />
     <p>Conditions: ${weather.conditions}</p>
     <p>Temperature: ${currentTemp}°</p>
     <p>Feels like: ${feelsLike}°</p>

@@ -2,6 +2,7 @@ import "./styles.css";
 import { fetchWeather } from "./api.js";
 import { processWeatherData, convertToCelsius } from "./weatherData.js";
 import { displayWeather, showError, clearWeather } from "./dom.js";
+import { preloadIcons } from "./icons.js";
 
 const weatherForm = document.querySelector('#weather-form');
 const locationInput = document.querySelector('#location-input');
@@ -47,3 +48,5 @@ fahrenheitButton.addEventListener("click", () => {
     displayWeather(currentWeather, currentUnit);
   }
 });
+
+preloadIcons();

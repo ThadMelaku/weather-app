@@ -14,10 +14,12 @@ function processWeatherData(weatherData) {
     lowTempF: weatherData.days[0].tempmin,
     lowTempC: convertToCelsius(weatherData.days[0].tempmin),
 
+    icon: weatherData.currentConditions.icon,
     conditions: weatherData.currentConditions.conditions,
     sunrise: weatherData.currentConditions.sunrise,
     sunset: weatherData.currentConditions.sunset,
     chanceOfRain: weatherData.days[0].precipprob,
+    
   };
 }
 
