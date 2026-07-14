@@ -50,9 +50,17 @@ const weatherIcons = {
 };
 
 function preloadIcons() {
+  const iconCache = document.querySelector("#icon-cache");
+
   Object.values(weatherIcons).forEach((iconSrc) => {
-    const img = new Image();
+    const img = document.createElement("img");
+
     img.src = iconSrc;
+    img.style.width = "1px";
+    img.style.height = "1px";
+    img.style.opacity = "0";
+
+    iconCache.appendChild(img);
   });
 }
 

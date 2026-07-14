@@ -1,7 +1,7 @@
 import "./styles.css";
 import { fetchWeather } from "./api.js";
 import { processWeatherData, convertToCelsius } from "./weatherData.js";
-import { displayWeather, showError, clearWeather } from "./dom.js";
+import { displayWeather, showError, clearWeather, updateBackground, showLoading } from "./dom.js";
 import { preloadIcons } from "./icons.js";
 
 const weatherForm = document.querySelector('#weather-form');
@@ -14,7 +14,8 @@ let currentWeather = null;
 
 weatherForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-
+  showLoading();
+  
   const location = locationInput.value.trim();
   const weatherData = await fetchWeather(location);
 
@@ -30,23 +31,33 @@ weatherForm.addEventListener('submit', async (event) => {
 
   showError("");
   displayWeather(currentWeather, currentUnit);
+  updateBackground(currentWeather.icon);
   locationInput.value = "";
 });
 
 celsiusButton.addEventListener("click", () => {
   currentUnit = "C";
+  updateActiveUnitButton();
 
   if (currentWeather) {
     displayWeather(currentWeather, currentUnit);
+    updateBackground(currentWeather.icon);
   }
 });
 
 fahrenheitButton.addEventListener("click", () => {
   currentUnit = "F";
+  updateActiveUnitButton();
 
   if (currentWeather) {
     displayWeather(currentWeather, currentUnit);
+    updateBackground(currentWeather.icon);
   }
 });
+
+function updateActiveUnitButton() {
+  celsiusButton.classList.toggle("active", currentUnit === "C");
+  fahrenheitButton.classList.toggle("active", currentUnit === "F");
+}
 
 preloadIcons();

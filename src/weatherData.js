@@ -16,8 +16,8 @@ function processWeatherData(weatherData) {
 
     icon: weatherData.currentConditions.icon,
     conditions: weatherData.currentConditions.conditions,
-    sunrise: weatherData.currentConditions.sunrise,
-    sunset: weatherData.currentConditions.sunset,
+    sunrise: formatTime(weatherData.currentConditions.sunrise),
+    sunset: formatTime(weatherData.currentConditions.sunset),
     chanceOfRain: weatherData.days[0].precipprob,
     
   };
@@ -25,6 +25,17 @@ function processWeatherData(weatherData) {
 
 function convertToCelsius(fahrenheit) {
   return Number(((fahrenheit - 32) * (5 / 9)).toFixed(1));
+}
+
+function formatTime(time) {
+  const [hours, minutes] = time.split(":");
+  const date = new Date();
+  date.setHours(hours, minutes);
+
+  return date.toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
 export { processWeatherData, convertToCelsius };

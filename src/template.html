@@ -6,22 +6,33 @@
     <title>Weather App</title>
   </head>
   <body>
-    <button id="celsius-btn">°C</button>
-    <button id="fahrenheit-btn">°F</button>
+    <main class="weather-app">
+      <header class="app-header">
+        <h1>Weather App</h1>
 
-    <form id="weather-form">
-      <input
-        type="text"
-        id="location-input"
-        placeholder="Enter a city"
-        required
-      />
-      
-      <button type="submit">Get Weather</button>
-    </form>
+        <form id="weather-form" class="search-form">
+          <input
+            type="text"
+            id="location-input"
+            placeholder="Enter a city"
+            autocomplete="off"
+            required
+          />
 
-    <section id="weather-display"></section>
-    <p id="error-message"></p>
+          <button type="submit">Search</button>
+        </form>
 
+        <div class="unit-controls">
+          <button type="button" id="celsius-btn">°C</button>
+          <button type="button" id="fahrenheit-btn" class="active">°F</button>
+        </div>
+
+        <div id="icon-cache"></div>
+
+        <p id="error-message" class="error-message"></p>
+      </header>
+
+      <section id="weather-display" class="weather-display"></section>
+    </main>
   </body>
 </html>
